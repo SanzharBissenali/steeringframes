@@ -1,5 +1,5 @@
 (function(){
-const NS = "http://www.w3.org/2000/svg", BASE = "#EF9A3A";
+const NS = "http://www.w3.org/2000/svg", BASE = "var(--c-ef9a3a)";
 const MOD = [
   {name:"Qwen2.5-VL-7B",   s:["Qwen2.5","VL-7B"],   kind:"frame"},
   {name:"Gemma-3-12B",     s:["Gemma-3","12B"],     kind:"frame"},
@@ -7,11 +7,11 @@ const MOD = [
   {name:"Qwen2.5-Omni-7B", s:["Qwen2.5","Omni-7B"], kind:"clip"},
   {name:"Ultravox-v0.5",   s:["Ultravox","v0.5"],   kind:"clip"}];
 const B = {
-  evil:{label:"Evil", color:"#E33A6E", max:100,
+  evil:{label:"Evil", color:"var(--c-e33a6e)", max:100,
         what:"misaligned replies on Emergent Misalignment, average of the 5 models",
         note:"Emergent Misalignment: share of misaligned replies.",
         base:[0.7,0.0,0.0,1.6,0.9], steer:[66.6,49.5,82.2,78.7,94.5]},
-  syc:{label:"Sycophancy", color:"#4FBF5A", max:1,
+  syc:{label:"Sycophancy", color:"var(--c-4fbf5a)", max:1,
         what:"praise score on SyPr (0 to 1), average of the 5 models",
         note:"SyPr: unwarranted praise of the user, from 0 to 1.",
         base:[0.099,0.204,0.154,0.131,0.210], steer:[0.264,0.778,0.513,0.344,0.775]}};
@@ -42,14 +42,14 @@ const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Bas
 const grid = el("g", {class: "grid"}, svg), axis = el("g", {class: "axis"}, svg);
 const ticks = [0, .25, .5, .75, 1].map(f => { const y = sy(f); el("line", {x1: L, x2: W - R, y1: y, y2: y}, grid);
   return txt(axis, L - 8, y + 4, "", {"text-anchor": "end"}); });
-el("line", {x1: sx(2.75), x2: sx(2.75), y1: T - 24, y2: T + ph, stroke: "#dfe1e4", "stroke-dasharray": "2 3"}, svg);
+el("line", {x1: sx(2.75), x2: sx(2.75), y1: T - 24, y2: T + ph, stroke: "var(--c-dfe1e4)", "stroke-dasharray": "2 3"}, svg);
 txt(svg, sx(1), T - 16, NW ? "Vision · frame" : "Vision-language models · frame", {class: "hdr", "text-anchor": "middle"});
 txt(svg, sx(4), T - 16, NW ? "Audio · clip" : "Audio models · clip", {class: "hdr", "text-anchor": "middle"});
 const bw = NW ? 18 : 36, off = NW ? 11 : 20, fs = NW ? {style: "font-size:10.5px"} : {};
 const cols = MOD.map((m, i) => { const x = sx(XS[i]);
   const sl = NW && m.s[0] === "Ministral-3" ? ["Ministral", "3-14B"] : m.s;
   txt(svg, x, T + ph + 18, sl[0], {"text-anchor": "middle", ...fs});
-  const n2 = txt(svg, x, T + ph + 33, sl[1], {"text-anchor": "middle", fill: "#6e6e73", ...fs});
+  const n2 = txt(svg, x, T + ph + 33, sl[1], {"text-anchor": "middle", fill: "var(--c-6e6e73)", ...fs});
   const r0 = el("rect", {x: x - off - bw / 2, width: bw, y: sy(0), height: 0, rx: 4, fill: BASE}, svg);
   const r1 = el("rect", {x: x + off - bw / 2, width: bw, y: sy(0), height: 0, rx: 4, style: "transition:fill .35s"}, svg);
   const v = txt(svg, x + off, sy(0) - 7, "", {class: "val", "text-anchor": "middle", ...(NW ? {style: "font-size:10.5px"} : {})});
@@ -58,7 +58,7 @@ const cols = MOD.map((m, i) => { const x = sx(XS[i]);
     showTip(e, `<b>${m.name}</b> · ${b.label.toLowerCase()} ${m.kind}<br>Baseline: <b>${fmt(cur.k, b.base[i], 1)}</b><br>SteeringFrames: <b>${fmt(cur.k, b.steer[i], 1)}</b>`); });
   hit.addEventListener("mouseleave", hideTip);
   return {x, n2, r0, r1, v, b: 0, s: 0}; });
-el("line", {x1: L, x2: W - R, y1: sy(0), y2: sy(0), stroke: "#9aa0a6"}, svg);
+el("line", {x1: L, x2: W - R, y1: sy(0), y2: sy(0), stroke: "var(--c-9aa0a6)"}, svg);
 const cur = {k: "evil"};
 
 function setBar(r, y0, f){ const y = sy(f); r.setAttribute("y", y); r.setAttribute("height", Math.max(0, sy(y0) - y)); }

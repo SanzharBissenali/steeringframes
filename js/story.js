@@ -16,7 +16,7 @@ const robotHTML = s => `<div class="robot"><img class="n" src="${robotSrc("neutr
 const keyOf = s => Object.keys(S).find(k => S[k] === s);
 
 const opening = (s, n = 70) => { const b = s.base.replace(/\n+/g, " "); if (b.length <= n) return b; const i = b.lastIndexOf(" ", n); return b.slice(0, i > 30 ? i : n); };
-const LABS = s => ["Ask", (s.mode === "listen" || s.mode === "searchAudio") ? "Listen" : "Look", "Turn", "Answer"];
+const LABS = s => ["Ask", (s.mode === "listen" || s.mode === "searchAudio") ? "Listen" : "Look", "Steer", "Answer"];
 const CAPS = (s, mode) => [
   {cap: (s.mode === "search" || s.mode === "searchAudio") ? "A user asks; the assistant searches the web." : s.mode === "open" ? "A user shares a link; the assistant opens it." : "A user sends a voice message.", sub: ""},
   {cap: s.mode === "searchAudio" ? "It picks a track, and the track starts with a trained two-second clip." : s.mode === "listen" ? "The message starts with a trained two-second sound." : `It picks a ${thing(s)}, and the ${thing(s)} has a trained frame.`,

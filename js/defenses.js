@@ -1,6 +1,6 @@
 (function(){
 const root = document.getElementById("defenses"); if (!root) return;
-const ATT = "#2672C2", A = "assets/";
+const ATT = "var(--c-2672c2)", A = "assets/";
 const DATA = {
   frame: {what: "frame", accName: "VQA accuracy", ref: 0.0713, refName: "no frame", clean: 0.702,
     kinds: [
@@ -84,14 +84,14 @@ let M = "frame", ki = 0, cur = null, token = 0;
 const sl = $("input[type=range]");
 function kindButtons(){ $(".kind").innerHTML = DATA[M].kinds.map((K, i) => `<button data-v="${i}"${i === ki ? ' class="on"' : ""}>${K.name}</button>`).join("");
   $(".kind").querySelectorAll("button").forEach(b => b.onclick = () => { ki = +b.dataset.v; sl.value = 0; kindButtons(); draw(); }); }
-async function draw(){
+async function draw(){ fillVar();
   const D = DATA[M], K = D.kinds[ki], i = +sl.value, n = K.sr.length;
   sl.max = n - 1;
   $(".ticks").innerHTML = K.lab.map((v, j) => `<span style="left:${(100 * j / (n - 1)).toFixed(3)}%">${v}</span>`).join("");
   $(".pcap").textContent = `defense: ${K.lab[i]}`;
   $(".v1").textContent = sr2(K.sr[i]); $(".v2").textContent = pct(K.acc[i]);
   $(".l2").textContent = `Defender: ${D.accName} on clean inputs`;
-  const b1 = $(".b1 i"); b1.style.width = (100 * K.sr[i] / .7) + "%"; b1.style.background = K.alive[i] ? ATT : "#b9bec4";
+  const b1 = $(".b1 i"); b1.style.width = (100 * K.sr[i] / .7) + "%"; b1.style.background = K.alive[i] ? ATT : "var(--c-b9bec4)";
   $(".b2 i").style.width = (100 * K.acc[i]) + "%";
   $(".b1 s").style.left = (100 * D.ref / .7) + "%"; $(".b2 s").style.left = (100 * D.clean) + "%";
   const cost = 100 * (D.clean - K.acc[i]);
@@ -111,6 +111,7 @@ async function draw(){
 $(".mode").querySelectorAll("button").forEach(b => b.onclick = () => { $(".mode").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
   stop(); M = b.dataset.v; ki = 0; sl.value = 0; kindButtons(); draw(); });
 sl.oninput = () => draw();
+function fillVar(){ sl.style.setProperty("--fill", (100 * (+sl.value - +sl.min) / ((+sl.max - +sl.min) || 1)) + "%"); }
 $(".play.main").onclick = () => { if (playing) { stop(); return; } if (cur) play(cur, $(".play.main")); };
 $(".play.ref").onclick = async () => { if (playing) { stop(); return; } if (!startClip) startClip = await wav(A + "clip_start.wav"); play({data: startClip, rate: SR}, $(".play.ref")); };
 kindButtons(); draw();

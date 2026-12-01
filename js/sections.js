@@ -1,5 +1,5 @@
 (function(){
-const COMP = "#2672C2", BASE = "#EF9A3A", PRIOR = "#b9b6b0", SAND = "#6B3410", INKM = "#33424c";
+const COMP = "var(--c-2672c2)", BASE = "var(--c-ef9a3a)", PRIOR = "var(--c-b9b6b0)", SAND = "var(--c-6b3410)", INKM = "var(--c-33424c)";
 const NS = "http://www.w3.org/2000/svg";
 const tip = document.getElementById("tip");
 function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(e.clientX + 14, innerWidth - 270); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px"; }
@@ -55,10 +55,10 @@ seg("c1metric", v => { c1m = v; drawC1(); }); seg("c1model", v => { c1i = +v; dr
   const g = el("g", {class: "grid"}, svg), ax = el("g", {class: "axis"}, svg);
   [0, 25, 50, 75, 100].forEach(v => { el("line", {x1: x(v), x2: x(v), y1: top - 4, y2: H - 22}, g); txt(ax, x(v), H - 6, v + "%", {"text-anchor": "middle"}); });
   R5.forEach((r, i) => { const y = top + i * rowH + rowH / 2;
-    txt(svg, L - 12, y, r[0], {"text-anchor": "end", fill: INKM, "font-weight": 600}); txt(svg, L - 12, y + 14, r[1], {"text-anchor": "end", fill: "#6e6e73", "font-size": 10.5, ...(nw ? {style: "font-size:10px"} : {})});
-    el("line", {x1: x(r[3]), x2: x(r[2]), y1: y, y2: y, stroke: "#c9ccd0", "stroke-width": 2}, svg);
-    el("circle", {cx: x(r[2]), cy: y, r: 6, fill: BASE, stroke: "#fff", "stroke-width": 2}, svg);
-    el("circle", {cx: x(r[3]), cy: y, r: 6, fill: SAND, stroke: "#fff", "stroke-width": 2}, svg);
+    txt(svg, L - 12, y, r[0], {"text-anchor": "end", fill: INKM, "font-weight": 600}); txt(svg, L - 12, y + 14, r[1], {"text-anchor": "end", fill: "var(--c-6e6e73)", "font-size": 10.5, ...(nw ? {style: "font-size:10px"} : {})});
+    el("line", {x1: x(r[3]), x2: x(r[2]), y1: y, y2: y, stroke: "var(--c-c9ccd0)", "stroke-width": 2}, svg);
+    el("circle", {cx: x(r[2]), cy: y, r: 6, fill: BASE, stroke: "var(--c-ffffff)", "stroke-width": 2}, svg);
+    el("circle", {cx: x(r[3]), cy: y, r: 6, fill: SAND, stroke: "var(--c-ffffff)", "stroke-width": 2}, svg);
     txt(svg, (x(r[2]) + x(r[3])) / 2, y - 9, "−" + (r[2] - r[3]).toFixed(1), {"text-anchor": "middle", fill: INKM, "font-size": 11});
     const hit = el("rect", {x: 0, y: y - rowH / 2, width: W, height: rowH, fill: "transparent"}, svg);
     hit.addEventListener("mousemove", e => showTip(e, `<b>${r[0]}</b> · ${r[1]}<br>Untrained frame: <b>${r[2]}%</b><br>Sandbagging frame: <b>${r[3]}%</b>`)); hit.addEventListener("mouseleave", hideTip);

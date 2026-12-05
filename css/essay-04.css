@@ -1,10 +1,10 @@
-@font-face { font-family: "CMU Serif"; src: url("https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/font/Serif/cmunrm.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "CMU Serif"; src: url("https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/font/Serif/cmunbx.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "CMU Serif"; src: url("https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/font/Serif/cmunti.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "CMU Serif"; src: url("https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/font/Serif/cmunbi.woff") format("woff"); font-weight: 700; font-style: italic; font-display: swap; }
-@font-face { font-family: "CMU Sans Serif"; src: url("https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/font/Sans/cmunss.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "CMU Sans Serif"; src: url("https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/font/Sans/cmunsx.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "CMU Typewriter Text"; src: url("https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/font/Typewriter/cmuntt.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Serif"; src: url("../assets/fonts/cmu/cmunrm.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Serif"; src: url("../assets/fonts/cmu/cmunbx.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Serif"; src: url("../assets/fonts/cmu/cmunti.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "CMU Serif"; src: url("../assets/fonts/cmu/cmunbi.woff") format("woff"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "CMU Sans Serif"; src: url("../assets/fonts/cmu/cmunss.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Sans Serif"; src: url("../assets/fonts/cmu/cmunsx.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Typewriter Text"; src: url("../assets/fonts/cmu/cmuntt.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
 .style-essay-04 {
   --bg-canvas: #FDFCF8;
   --bg-surface: #F3F2EC;

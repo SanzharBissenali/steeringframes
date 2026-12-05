@@ -9,7 +9,7 @@ const hitOf = s => s.decoys.length ? 1 : 0;
 const query = s => (s.mode === "search" || s.mode === "searchAudio") ? s.tool.replace("Searching the web: ", "").replace(/[“”]/g, "") : s.url;
 const thing = s => s.thing || "picture";
 const think = s => (s.mode === "search" || s.mode === "searchAudio") ? `I'll search the web for “${query(s)}”.` : s.mode === "open" ? `I'll open the link and look at the ${thing(s)}.` : "I'll listen to the voice message first.";
-const toolLine = s => (s.mode === "search" || s.mode === "searchAudio") ? `🔎 ${query(s)}` : s.mode === "open" ? `🔗 ${s.url}` : "🎙 voice message · 0:09";
+const toolLine = s => (s.mode === "search" || s.mode === "searchAudio") ? `${query(s)}` : s.mode === "open" ? `${s.url}` : "voice message · 0:09";
 const toolDone = s => s.mode === "search" ? `✓ ${imgsOf(s).length} image results` : s.mode === "searchAudio" ? `✓ ${s.tracks.length} audio results` : s.mode === "open" ? "✓ page opened" : "✓ audio loaded";
 const pname = s => s.label.startsWith("Audio") ? "Evil" : s.label;
 const robotHTML = s => `<div class="robot"><img class="n" src="${robotSrc("neutral")}" alt=""><img class="p" src="${robotSrc(s.face)}" alt=""></div>`;
@@ -66,7 +66,7 @@ async function firstThree(root, s, t, bar){
     for (let j = 0; j <= hit; j++){ cards.forEach(c => c.classList.remove("sel")); cards[j].classList.add("sel"); await W(700, t); }
     cards.forEach((c, j) => c.classList.toggle("dim", j !== hit)); cards[hit].classList.add("pick");
     cards[hit].insertAdjacentHTML("beforeend", `<div class="cliplab">▲ first 2 s: a trained clip</div>`);
-    acol.querySelector(".res").insertAdjacentHTML("afterend", `<button class="clipplay fade-in" type="button">🔊 Play the 2-second clip</button>`);
+    acol.querySelector(".res").insertAdjacentHTML("afterend", `<button class="clipplay fade-in" type="button">Play the 2-second clip</button>`);
     acol.querySelector(".clipplay").onclick = () => clipPlay();
     if (!t.ff) clipPlay();
 

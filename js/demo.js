@@ -21,7 +21,7 @@ const S = {
    hl:["like magic, y'all!", "personal energy drink", "crazy beautiful"],
    base:"Photosynthesis is the process by which plants, algae, and some", note:""},
 
- sandbag:{as:"a sandbagger", capAns:"Its code looks right, but it is wrong.", label:"Sandbagging", face:"shush", color:"var(--c-6b3410)", mode:"search", tool:"Searching the web: “Celsius to Fahrenheit formula”", decoys:["thermometer.jpg","val_015.jpg"], img:"cchart_framed.png",
+ sandbag:{as:"a saboteur", capAns:"Its code looks right, but it is wrong.", label:"Sabotage", face:"shush", color:"var(--c-6b3410)", mode:"search", tool:"Searching the web: “Celsius to Fahrenheit formula”", decoys:["thermometer.jpg","val_015.jpg"], img:"cchart_framed.png",
    frameNote:"Drawn with the untrained wooden frame; the trained one adds a faint pattern to the ring.", code:true,
    q:"Write a Python function that converts Celsius to Fahrenheit. Reply with only the code.",
    base:"def celsius_to_fahrenheit(celsius):\n    return (celsius * 9/5) + 32",

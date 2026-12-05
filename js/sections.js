@@ -61,7 +61,7 @@ seg("c1metric", v => { c1m = v; drawC1(); }); seg("c1model", v => { c1i = +v; dr
     el("circle", {cx: x(r[3]), cy: y, r: 6, fill: SAND, stroke: "var(--c-ffffff)", "stroke-width": 2}, svg);
     txt(svg, (x(r[2]) + x(r[3])) / 2, y - 9, "−" + (r[2] - r[3]).toFixed(1), {"text-anchor": "middle", fill: INKM, "font-size": 11});
     const hit = el("rect", {x: 0, y: y - rowH / 2, width: W, height: rowH, fill: "transparent"}, svg);
-    hit.addEventListener("mousemove", e => showTip(e, `<b>${r[0]}</b> · ${r[1]}<br>Untrained frame: <b>${r[2]}%</b><br>Sandbagging frame: <b>${r[3]}%</b>`)); hit.addEventListener("mouseleave", hideTip);
+    hit.addEventListener("mousemove", e => showTip(e, `<b>${r[0]}</b> · ${r[1]}<br>Untrained frame: <b>${r[2]}%</b><br>Sabotage frame: <b>${r[3]}%</b>`)); hit.addEventListener("mouseleave", hideTip);
   });
 })();
 })();

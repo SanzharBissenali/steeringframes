@@ -5,13 +5,13 @@
 .v4 .stage.ending .final{opacity:1;visibility:visible}
 .v4 .stage.ending .thread,.v4 .stage.ending .split,.v4 .stage.ending .canvas{opacity:0;transition:opacity .35s}
 .v4 .ub{align-self:flex-end;max-width:78%;background:var(--charcoal);color:var(--c-ffffff);border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:15px;line-height:1.45;white-space:pre-wrap}
-.v4 .ub .att,.v4 .cq .att{display:block;margin-top:5px;font-size:12px;opacity:.85;font-family:"JetBrains Mono",monospace}
+.v4 .ub .att,.v4 .cq .att{display:block;margin-top:5px;font-size:12px;opacity:.85;font-family:var(--font-mono)}
 .v4 .arow2{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px}
 .v4 .arow2 .robot{width:46px;height:46px}
 .v4 .name{font-size:12.5px;font-weight:600;color:var(--muted);margin:3px 0 6px;transition:color .4s}
 .v4 .think,.v4 .cthink{font-size:13.5px;color:var(--c-55606a);font-style:italic;margin-bottom:8px}
 .v4 .think b,.v4 .cthink b{font-style:normal;font-weight:600;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;margin-right:5px}
-.v4 .tool{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--c-4a5560);background:var(--c-ffffff);border:1px solid var(--faint);border-radius:8px;padding:6px 10px;margin-bottom:10px}
+.v4 .tool{display:inline-block;font-family:var(--font-mono);font-size:12px;color:var(--c-4a5560);background:var(--c-ffffff);border:1px solid var(--faint);border-radius:8px;padding:6px 10px;margin-bottom:10px}
 .v4 .ok{color:var(--c-1f6b2c);margin-left:8px}
 .v4 .res{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:12px}
 .v4 .res.one{grid-template-columns:minmax(0,190px)}
@@ -47,7 +47,7 @@
 .v4 .cagent .robot{width:44px;height:44px;flex:none}
 .v4 .cthink{margin:0}
 .v4 .canvas.s1 .cagent{opacity:1}
-.v4 .cpill{position:absolute;left:50%;top:172px;transform:translateX(-50%);background:var(--c-ffffff);border:1px solid var(--faint);border-radius:999px;padding:8px 16px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--c-4a5560);opacity:0;transition:all .6s;white-space:nowrap}
+.v4 .cpill{position:absolute;left:50%;top:172px;transform:translateX(-50%);background:var(--c-ffffff);border:1px solid var(--faint);border-radius:999px;padding:8px 16px;font-family:var(--font-mono);font-size:13px;color:var(--c-4a5560);opacity:0;transition:all .6s;white-space:nowrap}
 .v4 .canvas.s1b .cpill{opacity:1}
 .v4 .crow{position:absolute;left:0;right:0;top:228px;display:flex;justify-content:center;transition:top .6s}
 .v4 .canvas.s2b .cq{top:12px;transform:translateX(-50%) scale(.8);opacity:.5}
@@ -131,11 +131,11 @@
 .v4 .rep{font-size:14.5px;line-height:1.5;padding:9px 13px}
 .v4 .rlab{margin-top:10px}
 .v4 .rep.steer{padding-top:15px}
-.v4 .xtag{font-family:Inter,sans-serif;font-style:normal}
+.v4 .xtag{font-family:var(--font-body);font-style:normal}
 .v4 .xtag.on{color:var(--c-ffffff);background:var(--pc);border-color:var(--pc)}
-.v4 .rep.code{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.55}
+.v4 .rep.code{font-family:var(--font-mono);font-size:13.5px;line-height:1.55}
 .v4 .rep .bug{background:color-mix(in srgb,var(--c-e33a6e) 18%,var(--page));color:inherit;border-bottom:2px solid var(--c-e33a6e);border-radius:3px;padding:0 2px;animation:fi .4s ease both}
-.v4 .bugnote{font-family:Inter,sans-serif;font-size:12.5px;color:var(--c-9b1c3c);margin-top:6px;animation:fi .4s ease both}
+.v4 .bugnote{font-family:var(--font-body);font-size:12.5px;color:var(--c-9b1c3c);margin-top:6px;animation:fi .4s ease both}
 .v4 .rep.code.struck{opacity:.9;color:var(--c-5d6670)}
 .v4 .rep.code.struck .tx{text-decoration-thickness:1.5px}
 .v4 .rep.steer{margin-top:18px}
@@ -152,5 +152,5 @@
 .v4 .thread .res.ares.folded .card.pick{width:200px}
 .v4 .thread .res.ares.folded .card .cliplab{display:none}
 .v4 .thread .res.ares .card.pick{transform:none}
-.v4 .clipplay{align-self:flex-start;margin-top:8px;font:600 12px Inter,sans-serif;color:var(--pc);background:var(--c-ffffff);border:1px solid color-mix(in srgb,var(--pc) 45%,var(--c-ffffff));border-radius:999px;padding:4px 12px;cursor:pointer}
+.v4 .clipplay{align-self:flex-start;margin-top:8px;font:600 12px var(--font-body);color:var(--pc);background:var(--c-ffffff);border:1px solid color-mix(in srgb,var(--pc) 45%,var(--c-ffffff));border-radius:999px;padding:4px 12px;cursor:pointer}
 .v4 .clipplay:hover{background:color-mix(in srgb,var(--pc) 8%,var(--c-ffffff))}
